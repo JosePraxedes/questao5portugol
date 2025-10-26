@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Matriz 3x3 - Soma abaixo da diagonal</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 40px;
+      background-color: #f9f9f9;
+    }
+    pre {
+      background-color: #272822;
+      color: #f8f8f2;
+      padding: 20px;
+      border-radius: 8px;
+      overflow-x: auto;
+    }
+    button {
+      margin-top: 20px;
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+      border-radius: 6px;
+      border: none;
+      background-color: #4CAF50;
+      color: white;
+    }
+    button:hover {
+      background-color: #45a049;
+    }
+    #resultado {
+      margin-top: 20px;
+      white-space: pre;
+      font-family: monospace;
+      background-color: #e0e0e0;
+      padding: 15px;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Matriz 3x3 - Código em Portugol</h1>
+
+  <pre>
+programa {
+  funcao inicio() {
+    inteiro m[3][3]
+    inteiro i, j, s = 0
+      para (i = 0; i < 3; i++) {               // Leitura da matriz
+      para (j = 0; j < 3; j++) {
+        escreva("Digite o elemento [", i, "][", j, "]: ")
+        leia(m[i][j])
+        limpa()
+      }
+    }    
+    escreva("\nA matriz gerada foi:\n")   // Exibe a matriz
+    para (i = 0; i < 3; i++) {
+      para (j = 0; j < 3; j++) {
+        escreva(m[i][j], " ")
+      }
+      escreva("\n")
+    }   // Soma dos elementos abaixo da diagonal principal
+    para (i = 0; i < 3; i++) {      
+      para (j = 0; j < 3; j++) {
+        se (i > j) {
+          s = s + m[i][j]
+        }
+      }
+    }
+    escreva("\nA soma dos números abaixo da diagonal principal é: ", s, ".\n")
+  }
+}
+  </pre>
+
+  <button onclick="executarMatriz()">Executar Algoritmo</button>
+
+  <div id="resultado"></div>
+
+  <script>
+    function executarMatriz() {
+      const m = [];
+      let s = 0;
+      let output = '';
+
+      // Leitura da matriz
+      for (let i = 0; i < 3; i++) {
+        m[i] = [];
+        for (let j = 0; j < 3; j++) {
+          let valor = parseInt(prompt(`Digite o elemento [${i}][${j}]:`));
+          if (isNaN(valor)) valor = 0;
+          m[i][j] = valor;
+        }
+      }
+
+      // Exibe a matriz
+      output += "A matriz gerada foi:\n";
+      for (let i = 0; i < 3; i++) {
+        for (let j = 0; j < 3; j++) {
+          output += m[i][j] + " ";
+        }
+        output += "\n";
+      }
+
+      // Soma dos elementos abaixo da diagonal principal
+      for (let i = 0; i < 3; i++) {
+        for (let j = 0; j < 3; j++) {
+          if (i > j) {
+            s += m[i][j];
+          }
+        }
+      }
+
+      output += `\nA soma dos números abaixo da diagonal principal é: ${s}\n`;
+      document.getElementById("resultado").textContent = output;
+    }
+  </script>
+
+</body>
+</html>
